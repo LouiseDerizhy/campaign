@@ -1,0 +1,30 @@
+---
+import Bagian from '../components/Bagian.astro';
+import { dampak as d } from '../data/kampanye';
+const pct = (n: number, m: number) => `${(n / m) * 100}%`;
+---
+<Bagian data="dampak" bab="strategi" warna="putih">
+  <h2>{d.judul}</h2>
+  <p class="pengantar">{d.pengantar}</p>
+  <ul>{d.indikator.map((i) => (
+    <li>
+      <div><h3>{i.nama}</h3><p>{i.satuan}</p><small>{i.sumber}</small></div>
+      <div class="ukur">
+        <div class="baris"><span class="kini" style={`width:${pct(i.kini, i.maks)}`}></span><b>{i.kini} <small>hari ini</small></b></div>
+        <div class="baris"><span class="target" style={`width:${pct(i.target, i.maks)}`}></span><b>{i.target} <small>target</small></b></div>
+      </div>
+    </li>
+  ))}</ul>
+</Bagian>
+<style>
+  .pengantar { margin-top: 24px; font-size: 20px; max-width: 56ch; }
+  ul { margin-top: clamp(40px, 6vw, 80px); }
+  li { display: grid; grid-template-columns: 1fr 1.9fr; gap: 16px 48px; align-items: center; padding-block: 24px; border-top: 1px solid #b9d0ce; }
+  small { font-size: 14px; font-weight: 500; }
+  .ukur { display: grid; gap: 6px; }
+  .baris { display: flex; align-items: center; gap: 12px; padding-right: 110px; }
+  .baris span { height: 30px; min-width: 3px; flex: none; }
+  .baris b { flex: none; font-size: 22px; margin-right: -110px; white-space: nowrap; }
+  .kini { background: #a9c9c7; } .target { background: var(--fajar); }
+  @media (max-width: 700px) { li { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,19 @@
+---
+import Bagian from '../components/Bagian.astro';
+import { titikBalik as t } from '../data/kampanye';
+---
+<Bagian data="titikBalik" bab="masa-kini" warna="kabut">
+  <h2>{t.judul}</h2>
+  <p class="pengantar">{t.pengantar}</p>
+  <div class="kepala" aria-hidden="true"><span>Yang terlihat</span><span>Akar persoalannya</span></div>
+  <ul>{t.akar.map((a) => <li><p>{a.gejala}</p><h3>{a.sebab}</h3></li>)}</ul>
+</Bagian>
+<style>
+  .pengantar { max-width: 58ch; font-size: 20px; margin-top: 28px; }
+  .kepala, li { display: grid; grid-template-columns: 1fr 1.7fr; gap: 8px 40px; }
+  .kepala { margin-top: clamp(48px, 7vw, 96px); font-weight: 650; padding-bottom: 12px; }
+  li { padding-block: 26px; border-top: 2px solid var(--malam); align-items: baseline; }
+  li p { font-size: 19px; }
+  h3 { font-size: clamp(24px, 3.2vw, 42px); font-stretch: 80%; }
+  @media (max-width: 700px) { li { grid-template-columns: 1fr; } .kepala { display: none; } ul { margin-top: 48px; } }
+</style>

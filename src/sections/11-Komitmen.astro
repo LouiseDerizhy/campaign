@@ -1,0 +1,13 @@
+---
+import Bagian from '../components/Bagian.astro';
+import { komitmen as k } from '../data/kampanye';
+---
+<Bagian data="komitmen" bab="orang" warna="putih">
+  <h2>{k.judul}</h2>
+  <ol>{k.janji.map((j) => <li><p class="besar">{j.isi}</p><p>Cara memeriksanya: {j.bukti}</p></li>)}</ol>
+</Bagian>
+<style>
+  ol { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 5vw, 72px) clamp(32px, 6vw, 96px); margin-top: clamp(48px, 7vw, 96px); }
+  .besar { font-size: clamp(28px, 3.4vw, 46px); line-height: 1.04; margin-bottom: 16px; }
+  @media (max-width: 700px) { ol { grid-template-columns: 1fr; } }
+</style>

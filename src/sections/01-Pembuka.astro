@@ -1,0 +1,24 @@
+---
+import Bagian from '../components/Bagian.astro';
+import Pemandangan from '../components/Pemandangan.astro';
+import { identitas as i } from '../data/kampanye';
+const url = (p: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + p;
+---
+<Bagian data="identitas" id="pembuka" warna="malam" penuh>
+  <Pemandangan slot="latar" waktu="subuh" />
+  <p class="org">{i.logo && <img src={url(i.logo)} alt="" height="48" />}{i.organisasi}</p>
+  <h1>{i.tagline}</h1>
+  <div class="kaki">
+    {i.nomorUrut && <p class="nomor besar" aria-label={`Nomor urut ${i.nomorUrut}`}>{i.nomorUrut}</p>}
+    <p><strong class="besar">{i.kandidat}</strong>{i.jabatan}, <span>{i.periode}</span></p>
+  </div>
+</Bagian>
+<style>
+  .org { margin-top: 84px; display: flex; align-items: center; gap: 14px; font-weight: 600; }
+  h1 { font-size: clamp(50px, min(9.4vw, 15svh), 136px); line-height: .92; margin-top: 18px; max-width: 9.5em; }
+  .kaki { margin-top: auto; padding-top: 40svh; display: flex; align-items: center; gap: 20px; }
+  @media (min-width: 761px) { .kaki { padding-top: 24px; } }
+  .nomor { font-size: 60px; flex: none; min-width: 84px; height: 84px; display: grid; place-items: center; background: var(--fajar); color: var(--malam); }
+  span { white-space: nowrap; }
+  strong { display: block; font-size: clamp(28px, 3.4vw, 44px); margin-bottom: 4px; }
+</style>

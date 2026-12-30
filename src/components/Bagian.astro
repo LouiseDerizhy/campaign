@@ -1,0 +1,27 @@
+---
+/** Pembungkus semua section: warna, jarak, bab navigasi, dan label "Data contoh". */
+import { semua, type KunciBagian } from '../data/kampanye';
+interface Props { data: KunciBagian; bab?: string; id?: string; warna?: 'malam' | 'danau' | 'kabut' | 'putih' | 'fajar'; penuh?: boolean; }
+const { data, bab, id, warna = 'putih', penuh = false } = Astro.props;
+---
+<section id={id} data-bab={bab} data-bagian={data} class:list={[warna, { penuh }]}>
+  <slot name="latar" />
+  <div class="isi">
+    <slot />
+    {semua[data].contoh && <p class="contoh">Data contoh, belum data asli. Sumber: <code>kampanye.ts → {data}</code></p>}
+  </div>
+</section>
+<style>
+  section { position: relative; overflow: clip; padding: var(--jarak) var(--tepi); }
+  .isi { position: relative; max-width: var(--lebar); margin-inline: auto; }
+  .malam { background: var(--malam); color: var(--putih); }
+  .danau { background: var(--danau); color: var(--putih); }
+  .kabut { background: var(--kabut); }
+  .putih { background: var(--putih); }
+  .fajar { background: var(--fajar); }
+  .penuh { min-height: 100svh; padding-block: 0; display: grid; }
+  .penuh .isi { width: 100%; display: flex; flex-direction: column; }
+  .contoh { margin-top: 40px; font-size: 14px; padding: 6px 12px; border: 1.5px dashed currentColor; width: fit-content; }
+  .penuh .contoh { margin-block: 12px 16px; }
+  code { font-size: 13px; overflow-wrap: anywhere; }
+</style>
