@@ -5,7 +5,7 @@ description: Menguji isi kampanye dari sudut pandang pemilih yang skeptis dan me
 
 # Menguji argumen
 
-Baca seluruh `src/data/kampanye.ts` dahulu. Jangan memuji untuk melunakkan. Kutip kalimat yang bermasalah, jelaskan mengapa lemah, lalu beri pengganti atau pertanyaan yang harus dijawab kandidat.
+Baca seluruh `src/lib/data/kampanye.ts` dahulu. Jangan memuji untuk melunakkan. Kutip kalimat yang bermasalah, jelaskan mengapa lemah, lalu beri pengganti atau pertanyaan yang harus dijawab kandidat.
 
 ## Lima penguji
 

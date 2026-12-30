@@ -8,6 +8,8 @@
  * Ubah menjadi false HANYA setelah semua isi bagian itu benar dan bisa kamu pertanggungjawabkan.
  */
 
+import type { AssetPath } from '$app/types';
+
 export const identitas = {
   contoh: true,
   kandidat: 'Nama Kandidat',
@@ -19,7 +21,7 @@ export const identitas = {
   organisasi: 'Sekber PMVBI Sumatera Utara',
   organisasiPanjang:
     'Sekretariat Bersama Persaudaraan Muda-Mudi Vihara-Vihara Buddhayana Indonesia (Pemuda Buddhayana), Provinsi Sumatera Utara',
-  logo: null as string | null, // contoh: '/logo.svg' (simpan di folder public/)
+  logo: null as AssetPath | null, // contoh: 'logo.svg' (simpan di folder static/, tulis tanpa garis miring di depan)
 };
 
 /* ── MASA LALU ─────────────────────────────────────────── */
@@ -171,7 +173,7 @@ export const dampak = {
 export const kepemimpinan = {
   contoh: true,
   judul: 'Yang akan mengerjakannya',
-  foto: null as string | null, // contoh: '/foto/kandidat.jpg' (potret tegak, minimal 1000 × 1250 px)
+  foto: null as AssetPath | null, // contoh: 'foto/kandidat.jpg' (potret tegak, minimal 1000 × 1250 px)
   perkenalan:
     'Tulis dua sampai tiga kalimat dengan suaramu sendiri: dari vihara mana kamu bertumbuh, apa yang membuatmu bertahan, dan mengapa kamu maju sekarang.',
   // Utamakan hasil yang bisa diperiksa, bukan daftar jabatan.

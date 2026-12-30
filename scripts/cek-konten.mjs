@@ -1,6 +1,6 @@
 // Memeriksa kelengkapan dan logika konten. `--rilis`: gagal juga bila masih ada data contoh.
 import { existsSync } from 'node:fs';
-import { semua as s } from '../src/data/kampanye.ts';
+import { semua as s } from '../src/lib/data/kampanye.ts';
 
 const rilis = process.argv.includes('--rilis');
 const salah = [];
@@ -31,7 +31,7 @@ for (const i of s.dampak.indikator) cek(i.kini >= 0 && i.kini <= i.maks && i.tar
 const n = s.kenyataan.aktifPer100;
 cek(Number.isInteger(n) && n >= 0 && n <= 100, 'kenyataan.aktifPer100 harus bilangan bulat 0–100');
 cek(s.kenyataan.judul.includes(String(n)), `kenyataan.judul tidak menyebut angka aktifPer100 (${n})`);
-for (const f of [s.identitas.logo, s.kepemimpinan.foto]) if (f) cek(existsSync(new URL(`../public${f}`, import.meta.url)), `berkas public${f} tidak ditemukan`);
+for (const f of [s.identitas.logo, s.kepemimpinan.foto]) if (f) cek(existsSync(new URL(`../static/${f}`, import.meta.url)), `berkas static/${f} tidak ditemukan`);
 if (s.penutup.whatsapp) cek(/^62\d{8,13}$/.test(s.penutup.whatsapp), 'penutup.whatsapp harus berformat 628…');
 
 const contoh = Object.entries(s).filter(([, b]) => b.contoh).map(([k]) => k);

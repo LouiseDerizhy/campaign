@@ -1,0 +1,44 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/archivo/wdth.css';
+
+@theme {
+  /* Palet bawaan Tailwind sengaja dihapus: hanya dua warna dominan, satu aksen, dan garis turunannya. */
+  --color-*: initial;
+  --color-malam: #06292e;
+  --color-danau: #0e4a50;
+  --color-kabut: #dcebe9;
+  --color-putih: #ffffff;
+  --color-fajar: #ff5a36;
+  --color-redup: #7fa5a7;
+  --color-garis-gelap: #3f7378;
+  --color-garis-terang: #a9c9c7;
+
+  --font-sans: 'Archivo Variable', 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+
+  --spacing-tepi: max(5vw, 20px);
+  --spacing-bagian: clamp(104px, 11vw, 160px);
+  --spacing-blok: clamp(48px, 7vw, 96px);
+  --container-isi: 1240px;
+}
+
+/* Judul: rapat, tebal, padat. Ukurannya diatur per section dengan text-[clamp(...)]. */
+@utility judul {
+  font-weight: 800;
+  font-stretch: 78%;
+  line-height: 0.98;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+@utility subjudul {
+  font-weight: 750;
+  font-stretch: 88%;
+  font-size: clamp(22px, 2.3vw, 30px);
+  line-height: 1.12;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 52px; }
+  body { @apply bg-malam text-malam font-sans; font-size: 17px; line-height: 1.55; overflow-x: clip; }
+  :focus-visible { outline: 3px solid var(--color-fajar); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+}
